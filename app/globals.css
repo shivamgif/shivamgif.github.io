@@ -7,85 +7,46 @@
   --color-blue: #12d8ff;
   --color-yellow: #ffe600;
   --color-muted: #6b6b66;
-  --color-neon-pink: #ff00ff;
   --color-neon-lime: #39ff14;
+  /* night stage: ink with a hint of the blue */
+  --color-night: #090c10;
+  --color-line: rgb(255 249 223 / 0.14);
+  --color-dim: rgb(255 249 223 / 0.6);
   --font-sans: var(--font-display);
   --font-mono: var(--font-mono);
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-/* Hide the native cursor only where the custom one is rendered. */
-@media (pointer: fine) {
-  html,
-  body {
-    cursor: none;
-  }
-  *, *::before, *::after {
-    cursor: none !important;
-  }
+  background: var(--color-night);
+  color: var(--color-paper);
 }
 
 body {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background-image:
-    linear-gradient(var(--color-ink) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-ink) 1px, transparent 1px);
-  background-size: 42px 42px;
-  background-position: -1px -1px;
-}
-
-.brut-border {
-  border: 6px solid var(--color-ink);
-}
-
-.brut-shadow {
-  box-shadow: 10px 10px 0 var(--color-ink);
-}
-
-.brut-shadow-accent {
-  box-shadow: 10px 10px 0 var(--color-accent);
-}
-
-.brut-shadow-hover {
-  transition: none;
-}
-
-.brut-shadow-hover:hover {
-  filter: invert(1);
-  transform: translate(-4px, -4px);
-  box-shadow: 14px 14px 0 var(--color-ink);
-}
-
-.section-num {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--color-accent);
-}
-
-.brut-section {
-  position: relative;
-  background: var(--color-paper);
-  border-top: 6px solid var(--color-ink);
-}
-
-.brut-section:nth-of-type(odd) {
-  background: #ffffff;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-paper);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+/* small uppercase meta text, like the frame labels */
+.meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-dim);
 }
 
 @keyframes marquee {
@@ -96,9 +57,32 @@ body {
   animation: marquee 10s linear infinite;
 }
 
+/* scroll cue: a yellow dot running down a hairline */
+@keyframes cueDot {
+  0% { transform: translateY(-10px); opacity: 0; }
+  25%, 75% { opacity: 1; }
+  100% { transform: translateY(44px); opacity: 0; }
+}
+.cue-dot {
+  animation: cueDot 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-down {
+  animation: fadeDown 1.6s ease both;
+}
+
+dialog::backdrop {
+  background: rgb(4 6 10 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
@@ -106,4 +90,3 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
-

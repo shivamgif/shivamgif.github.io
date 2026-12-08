@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Mansalva } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { hasLocale, locales, getDict, type Locale } from "@/lib/i18n";
-import { CustomCursor } from "@/components/CustomCursor";
-import { Header } from "@/components/Header";
+import { Chrome } from "@/components/Chrome";
+import { Stage } from "@/components/Stage";
 import { FooterYear } from "@/components/FooterYear";
 
 const display = Space_Grotesk({
@@ -15,6 +15,14 @@ const display = Space_Grotesk({
 
 const mono = JetBrains_Mono({
   variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// handwritten, only for the About title
+const hand = Mansalva({
+  variable: "--font-hand",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -80,33 +88,31 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${display.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${mono.variable} ${hand.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--color-paper)] text-[var(--color-ink)] relative">
+      <body className="relative flex min-h-full flex-col">
         <a
           href="#work"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:border-4 focus:border-[var(--color-ink)] focus:bg-[var(--color-yellow)] focus:px-4 focus:py-2 focus:font-mono focus:font-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:border-4 focus:border-[var(--color-ink)] focus:bg-[var(--color-yellow)] focus:px-4 focus:py-2 focus:font-mono focus:font-black focus:text-[var(--color-ink)]"
         >
           Skip to content
         </a>
-        <CustomCursor />
         <div
-          className="pointer-events-none fixed inset-0 z-[9998] opacity-[0.15] mix-blend-multiply"
+          className="pointer-events-none fixed inset-0 z-[9998] opacity-[0.12] mix-blend-soft-light"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
           }}
         />
-        <div className="flex flex-col min-h-screen">
-          <Header dict={dict} locale={locale as Locale} />
+        <Stage />
+        <Chrome dict={dict} locale={locale as Locale} />
+        <div className="relative z-10 flex min-h-screen flex-col">
           <main className="flex-1">{children}</main>
-          <footer className="border-t-4 border-[var(--color-ink)] px-6 py-6 mt-24 text-xs font-mono">
-            <div className="max-w-6xl mx-auto flex flex-wrap gap-4 justify-between">
+          <footer className="border-t border-[var(--color-line)] px-10 py-8 font-mono text-xs text-[var(--color-dim)]">
+            <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4">
               <span>
                 © <FooterYear /> Shivam Singh Rajput
               </span>
-              <span className="text-[var(--color-muted)]">
-                {dict.footer.built}
-              </span>
+              <span>{dict.footer.built}</span>
             </div>
           </footer>
         </div>

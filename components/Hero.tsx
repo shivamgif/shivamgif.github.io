@@ -1,57 +1,26 @@
-"use client";
-
 import type { Dict } from "@/lib/i18n";
-import WallpaperPicker from "./wallpapers/WallpaperPicker";
-import Image from "next/image";
-import { motion } from "framer-motion";
 
-
+// Full-height opening over the fixed avatar stage; text sits low and centred so the face stays clear.
 export function Hero({ dict }: { dict: Dict }) {
   return (
-    <section className="relative min-h-[620px] overflow-hidden bg-black md:min-h-[720px]">
-      <div className="absolute inset-0">
-        <WallpaperPicker />
+    <section
+      data-pose="hero"
+      className="pointer-events-none flex min-h-[100svh] flex-col items-center justify-end px-6 pb-[4vh] text-center"
+    >
+      <div className="fade-down [text-shadow:0_4px_40px_rgb(0_0_0/.6)]">
+        <p className="meta mb-3 tracking-[.42em]">{dict.hero.role}</p>
+        <h1 className="text-4xl font-black leading-[.95] text-[var(--color-paper)] md:text-6xl lg:text-7xl">
+          {dict.hero.name}
+        </h1>
+        <p className="mx-auto mt-5 w-fit max-w-xl border-[3px] border-[var(--color-ink)] bg-[var(--color-yellow)] px-4 py-2 text-base font-black leading-tight text-[var(--color-ink)] shadow-[6px_6px_0_var(--color-accent)] md:text-lg">
+          {dict.hero.tagline}
+        </p>
       </div>
-
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.22)_48%,rgba(0,0,0,.02))]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(180deg,transparent,rgba(245,245,240,.88)_76%,var(--color-paper))]" />
-
-      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[620px] max-w-6xl items-end px-6 pb-16 pt-24 md:min-h-[720px] md:pb-20">
-        <div className="max-w-3xl">
-          <div className="mb-5 inline-flex border-4 border-[var(--color-ink)] bg-[var(--color-accent)] px-4 py-2 font-mono text-xs font-black uppercase tracking-widest text-white shadow-[6px_6px_0_var(--color-ink)]">
-            {dict.hero.role}
-          </div>
-
-          <h1 className="max-w-[10ch] text-6xl font-black leading-[0.9] text-white [text-shadow:5px_5px_0_var(--color-ink)] md:text-8xl">
-            {dict.hero.name}
-          </h1>
-
-          <p className="mt-6 max-w-xl border-4 border-[var(--color-ink)] bg-[var(--color-paper)] px-5 py-4 text-xl font-black leading-tight shadow-[8px_8px_0_var(--color-accent)] md:text-2xl">
-            {dict.hero.tagline}
-          </p>
-
-          <div className="mt-6 flex w-fit items-center gap-3 border-4 border-[var(--color-ink)] bg-[#ffe600] px-4 py-2 font-mono text-xs font-black uppercase text-[var(--color-ink)] shadow-[5px_5px_0_#12d8ff]">
-            <span className="inline-block h-[3px] w-10 bg-[var(--color-ink)]" />
-            {dict.hero.scroll} ↓
-          </div>
-        </div>
-
-        <motion.div
-          drag
-          dragConstraints={{ left: -250, right: 120, top: -200, bottom: 120 }}
-          dragElastic={0.2}
-          whileDrag={{ scale: 1.1, rotate: 0 }}
-          className="pointer-events-auto absolute -right-10 bottom-20 z-50 w-64 rotate-[12deg] cursor-grab active:cursor-grabbing md:right-10 md:bottom-10 md:w-96 lg:right-20"
-        >
-          <Image
-            src="/myphoto.webp"
-            alt="Sticker-style cutout photo of Shivam"
-            width={800}
-            height={1345}
-            className="pointer-events-none h-auto w-full object-contain drop-shadow-[12px_12px_0_var(--color-ink)] md:drop-shadow-[24px_24px_0_var(--color-ink)]"
-            priority
-          />
-        </motion.div>
+      <div className="meta mt-[3vh] flex flex-col items-center gap-2.5 text-[10px] tracking-[.32em]">
+        {dict.hero.scroll}
+        <span className="relative h-11 w-px overflow-hidden bg-[linear-gradient(rgb(255_249_223/.3),rgb(255_249_223/.04))]">
+          <span className="cue-dot absolute left-1/2 top-0 -ml-[1.5px] h-[9px] w-[3px] rounded-sm bg-[var(--color-yellow)] shadow-[0_0_6px_var(--color-yellow)]" />
+        </span>
       </div>
     </section>
   );

@@ -14,28 +14,24 @@ export function CVTimeline({ locale }: { locale: Locale }) {
     return dateRank(b.from) - dateRank(a.from);
   });
 
+  // Right-hand column with a fading hairline rail; generous gaps keep the avatar (posed left) in view.
   return (
-    <ol className="space-y-6 border-l-[10px] border-[var(--color-ink)] pl-7">
+    <ol className="relative ml-auto w-[min(480px,90vw)] before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-[linear-gradient(rgb(255_249_223/.3),rgb(255_249_223/.04))] sm:mr-[6vw]">
       {chronologicalCv.map((e) => (
-        <li
-          key={e.id}
-          className="relative border-[5px] border-[var(--color-ink)] bg-white p-4 shadow-[8px_8px_0_var(--color-blue)] odd:shadow-[8px_8px_0_var(--color-accent)]"
-        >
-          <span className="absolute -left-[44px] top-4 h-7 w-7 border-[5px] border-[var(--color-ink)] bg-[var(--color-yellow)]" />
-          <div className="w-fit border-[3px] border-[var(--color-ink)] bg-[var(--color-ink)] px-2 py-1 font-mono text-xs font-black text-[var(--color-paper)]">
-            {e.from} → {e.to}
+        <li key={e.id} className="relative pb-[22vh] pl-9 last:pb-[10vh]">
+          <span className="absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full bg-[var(--color-yellow)] shadow-[0_0_0_4px_rgb(255_230_0/.14)]" />
+          <div className="rounded-2xl max-sm:bg-[rgb(9_12_16/.55)] max-sm:p-5 max-sm:backdrop-blur-sm">
+            <div className="font-mono text-xs tracking-[.18em] text-[var(--color-dim)]">
+              {e.from} — {e.to}
+            </div>
+            <h3 className="mt-2 text-xl font-bold leading-tight text-[var(--color-paper)] md:text-2xl">{e.title[locale]}</h3>
+            <div className="mt-1 font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">{e.org}</div>
+            {e.detail[locale] && (
+              <p className="relative mt-3 pl-[1.1em] text-sm leading-relaxed text-[rgb(255_249_223/.9)] before:absolute before:left-0 before:text-[var(--color-dim)] before:content-['—']">
+                {e.detail[locale]}
+              </p>
+            )}
           </div>
-          <h3 className="mt-3 text-xl font-black uppercase leading-tight md:text-2xl">
-            {e.title[locale]}
-          </h3>
-          <div className="mt-1 font-mono text-xs font-black uppercase tracking-wider text-[var(--color-accent)]">
-            {e.org}
-          </div>
-          {e.detail[locale] && (
-            <p className="mt-2 border-l-[6px] border-[var(--color-ink)] pl-3 text-sm font-bold">
-              {e.detail[locale]}
-            </p>
-          )}
         </li>
       ))}
     </ol>

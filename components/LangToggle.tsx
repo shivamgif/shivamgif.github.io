@@ -15,7 +15,7 @@ export function LangToggle({ current }: { current: Locale }) {
   };
 
   return (
-    <div className="flex gap-1 font-mono text-xs font-black">
+    <div className="flex gap-1 rounded-full border border-[var(--color-line)] bg-[rgb(12_16_24/.7)] p-1 font-mono text-[11px] font-bold tracking-wider backdrop-blur-md">
       {locales.map((l) => {
         const active = l === current;
         return (
@@ -24,10 +24,10 @@ export function LangToggle({ current }: { current: Locale }) {
             href={hrefFor(l)}
             replace
             aria-current={active ? "page" : undefined}
-            className={`border-[3px] border-[var(--color-ink)] px-2 py-1 ${
+            className={`rounded-full px-2.5 py-1 transition-colors ${
               active
-                ? "bg-[var(--color-ink)] text-[var(--color-paper)]"
-                : "bg-white hover:bg-[var(--color-accent)] hover:text-white"
+                ? "bg-[var(--color-yellow)] text-[var(--color-ink)]"
+                : "text-[var(--color-dim)] hover:text-[var(--color-paper)]"
             }`}
           >
             {localeNames[l]}

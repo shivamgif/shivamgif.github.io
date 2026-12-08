@@ -11,18 +11,20 @@
   "hero": {
     "name": "Shivam Singh Rajput",
     "role": "M.Sc. Informatica — RWTH Aachen",
-    "tagline": "Ricerca × ingegneria. RL, BCI, full-stack. Muovi lo sfondo.",
+    "tagline": "Ricerca × ingegneria. RL, BCI, full-stack. Muovi il cursore — ti seguo.",
     "scroll": "Scorri"
   },
   "about": {
     "heading": "Chi sono",
-    "body": "Informatico all'incrocio fra ricerca ML e ingegneria di prodotto. Attualmente sto scrivendo la mia tesi M.Sc. su modelli Transformer Event–RGB per il tracking end-to-end di roditori presso il LfB, RWTH Aachen. In precedenza: pipeline di reinforcement learning e ottimizzazione bayesiana per il controllo di processi tessili all'ITA della RWTH, strumenti web full-stack usati in aula e software brain–computer interface presso NeuroTX Aachen e.V."
+    "body": "Informatico all'incrocio fra ricerca ML e ingegneria di prodotto. Ho completato la mia tesi M.Sc. (1,7) su modelli Transformer Event–RGB per il tracking end-to-end di roditori presso il LfB, RWTH Aachen. In precedenza: pipeline di reinforcement learning e ottimizzazione bayesiana per il controllo di processi tessili all'ITA della RWTH, strumenti web full-stack usati in aula e software brain–computer interface presso NeuroTX Aachen e.V."
   },
   "work": {
     "heading": "Lavori scelti",
     "live": "Live",
     "code": "Codice",
-    "previewBlocked": "Anteprima bloccata dall'host — vedi screenshot."
+    "previewBlocked": "Anteprima bloccata dall'host — vedi screenshot.",
+    "hint": "Scorri",
+    "close": "Chiudi"
   },
   "cv": {
     "heading": "CV",

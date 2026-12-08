@@ -56,7 +56,7 @@ export function ProjectIframe({
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="brut-border brut-shadow bg-white p-6 font-mono text-sm font-black uppercase"
+            className="border-[6px] border-[var(--color-ink)] bg-white p-6 font-mono text-sm font-black uppercase text-[var(--color-ink)] shadow-[10px_10px_0_var(--color-ink)]"
           >
             <span className="block text-2xl">Preview blocked</span>
             <span className="mt-3 block">{blockedLabel}</span>

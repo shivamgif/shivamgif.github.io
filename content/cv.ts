@@ -30,8 +30,8 @@ export const cv: CVEntry[] = [
   },
   {
     id: "msc-thesis",
-    from: "now",
-    to: "ongoing",
+    from: "07.2026",
+    to: "07.2026",
     title: {
       en: "M.Sc. Thesis — Event–RGB Transformer Models for End-to-End Rodent Tracking",
       de: "Masterarbeit — Event–RGB Transformer-Modelle zur End-to-End-Verfolgung von Nagern",
@@ -40,10 +40,10 @@ export const cv: CVEntry[] = [
     },
     org: "Lehrstuhl für Bildverarbeitung (LfB), RWTH Aachen",
     detail: {
-      en: "Multimodal transformer fusing event-camera streams with RGB video for end-to-end rodent pose tracking. Working title.",
-      de: "Multimodaler Transformer zur Fusion von Event-Kamera-Streams mit RGB-Video für End-to-End-Pose-Tracking von Nagern. Arbeitstitel.",
-      hi: "इवेंट-कैमरा स्ट्रीम और RGB वीडियो को मिलाकर कृन्तकों की एंड-टू-एंड पोज़ ट्रैकिंग के लिए मल्टीमॉडल ट्रांसफॉर्मर। कार्यशील शीर्षक।",
-      it: "Transformer multimodale che fonde stream da event camera e video RGB per pose tracking end-to-end di roditori. Titolo di lavoro.",
+      en: "Multimodal transformer fusing event-camera streams with RGB video for end-to-end rodent pose tracking. Grade 1.7.",
+      de: "Multimodaler Transformer zur Fusion von Event-Kamera-Streams mit RGB-Video für End-to-End-Pose-Tracking von Nagern. Note 1,7.",
+      hi: "इवेंट-कैमरा स्ट्रीम और RGB वीडियो को मिलाकर कृन्तकों की एंड-टू-एंड पोज़ ट्रैकिंग के लिए मल्टीमॉडल ट्रांसफॉर्मर। ग्रेड 1.7।",
+      it: "Transformer multimodale che fonde stream da event camera e video RGB per pose tracking end-to-end di roditori. Voto 1,7.",
     },
   },
   {

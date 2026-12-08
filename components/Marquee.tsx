@@ -7,10 +7,10 @@ export function Marquee({ text, speed = 10 }: { text: string; speed?: number }) 
   return (
     <div
       aria-hidden="true"
-      className="relative flex w-full overflow-hidden border-y-[6px] border-[var(--color-ink)] bg-[var(--color-neon-lime)] py-4 mix-blend-multiply"
+      className="relative flex w-full overflow-hidden border-y-[4px] border-[var(--color-ink)] bg-[var(--color-yellow)] py-3"
     >
       <div
-        className="animate-marquee whitespace-nowrap font-mono text-4xl font-black uppercase text-[var(--color-ink)]"
+        className="animate-marquee whitespace-nowrap font-mono text-2xl font-black uppercase md:text-4xl text-[var(--color-ink)]"
         style={{ animationDuration: `${speed}s` }}
       >
         <span className="inline-block px-4">{content}</span>
