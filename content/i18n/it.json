@@ -37,6 +37,7 @@
     "lead": "Disponibile per collaborazioni di ricerca e ruoli di ingegneria in Germania."
   },
   "footer": {
-    "built": "Costruito con Next.js, WebGL e testardaggine."
+    "built": "Costruito con Next.js, WebGL e testardaggine.",
+    "catalog": "Catalogo componenti"
   }
 }

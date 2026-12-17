@@ -37,6 +37,7 @@
     "lead": "Offen für Forschungskooperationen und Engineering-Stellen in Deutschland."
   },
   "footer": {
-    "built": "Gebaut mit Next.js, WebGL und Sturheit."
+    "built": "Gebaut mit Next.js, WebGL und Sturheit.",
+    "catalog": "Komponentenkatalog"
   }
 }

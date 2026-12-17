@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Baloo_2 } from "next/font/google";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { hasLocale, locales, getDict, type Locale } from "@/lib/i18n";
@@ -94,6 +95,7 @@ export default async function LocaleLayout({
                 © <FooterYear /> Shivam Singh Rajput
               </span>
               <span>{dict.footer.built}</span>
+              <Link href="/catalog/" className="underline underline-offset-4">{dict.footer.catalog}</Link>
             </div>
           </footer>
         </div>

@@ -37,6 +37,7 @@
     "lead": "Open to research collaborations and engineering roles in Germany."
   },
   "footer": {
-    "built": "Built with Next.js, WebGL and stubbornness."
+    "built": "Built with Next.js, WebGL and stubbornness.",
+    "catalog": "Component catalog"
   }
 }
