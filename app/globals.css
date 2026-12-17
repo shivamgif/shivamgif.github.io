@@ -77,6 +77,7 @@ button, summary { cursor: pointer; }
 }
 .controls > a, .languages summary { display: grid; place-items: center; height: 38px; }
 .controls > a { width: 38px; }
+.controls > .compact-only { display: none; }
 .controls svg { width: 17px; }
 .languages summary { list-style: none; width: 58px; }
 .languages summary::-webkit-details-marker { display: none; }
@@ -205,6 +206,7 @@ body:has(dialog[open]) { overflow-y: hidden; }
 
 @media(max-width:900px){
   .controls nav, .location { display: none; }
+  .controls > .compact-only { display: grid; }
   .identity { max-width: 54vw; }
   .timeline > * { width: min(480px,52vw); margin-right: 3vw; }
   .timeline li > div { padding: 18px 20px; background: #fff8f5e0; border-radius: 18px; backdrop-filter: blur(8px); }
@@ -215,6 +217,7 @@ body:has(dialog[open]) { overflow-y: hidden; }
 @media(max-width:739px){
   .controls { top: 12px; right: 12px; gap: 6px; }
   .identity .role, .tag { display: none; }
+  .identity span { font-size: min(20px,4.8vw); }
   .sticker-hint { left: 0; text-align: center; color: var(--color-blush); }
   .hero { padding-bottom: 7svh; }
   .intro h1 { font-size: min(13.5vw,8svh); margin-inline: -.2em; }
@@ -224,6 +227,10 @@ body:has(dialog[open]) { overflow-y: hidden; }
   .timeline { padding-inline: 5vw; }
   .timeline > * { width: 100%; margin-right: 0; }
   .timeline li { padding-bottom: 54svh; }
+}
+/* Upright tablets: the tee fills the bottom corners */
+@media(max-width:900px) and (orientation:portrait){
+  .tag, .sticker-hint { color: var(--color-blush); }
 }
 /* A native swipe strip where scroll-jacking would be tedious or unwanted */
 @media(max-width:739px), (max-height:560px), (prefers-reduced-motion:reduce) {
@@ -242,6 +249,7 @@ body:has(dialog[open]) { overflow-y: hidden; }
 }
 @media(max-height:560px){
   .controls nav, .location, .tag, .sticker-hint { display: none; }
+  .controls > .compact-only { display: grid; }
   .intro p { font-size: 12px; line-height: 1.25; }
   .scroll-cue { margin-top: 1.6svh; }
   .scroll-cue span { display: none; }
