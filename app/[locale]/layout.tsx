@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Mansalva } from "next/font/google";
+import { Baloo_2 } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { hasLocale, locales, getDict, type Locale } from "@/lib/i18n";
@@ -7,23 +7,10 @@ import { Chrome } from "@/components/Chrome";
 import { Stage } from "@/components/Stage";
 import { FooterYear } from "@/components/FooterYear";
 
-const display = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// handwritten, only for the About title
-const hand = Mansalva({
-  variable: "--font-hand",
-  weight: "400",
-  subsets: ["latin"],
+// One chunky family for all four languages: it covers Devanagari too.
+const title = Baloo_2({
+  variable: "--font-title",
+  subsets: ["latin", "latin-ext", "devanagari"],
   display: "swap",
 });
 
@@ -88,27 +75,21 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${display.variable} ${mono.variable} ${hand.variable} h-full antialiased`}
+      className={`${title.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
         <a
           href="#work"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:border-4 focus:border-[var(--color-ink)] focus:bg-[var(--color-yellow)] focus:px-4 focus:py-2 focus:font-mono focus:font-black focus:text-[var(--color-ink)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2 focus:font-bold focus:text-white"
         >
           Skip to content
         </a>
-        <div
-          className="pointer-events-none fixed inset-0 z-[9998] opacity-[0.12] mix-blend-soft-light"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          }}
-        />
         <Stage />
         <Chrome dict={dict} locale={locale as Locale} />
         <div className="relative z-10 flex min-h-screen flex-col">
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-[var(--color-line)] px-10 py-8 font-mono text-xs text-[var(--color-dim)]">
-            <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4">
+          <footer className="px-[9vw] pb-6 text-xs md:pb-28 text-dim">
+            <div className="flex flex-wrap gap-x-6 gap-y-1 max-md:text-blush">
               <span>
                 © <FooterYear /> Shivam Singh Rajput
               </span>

@@ -1,42 +1,20 @@
 import type { Dict, Locale } from "@/lib/i18n";
 import { LangToggle } from "./LangToggle";
 
-// Fixed hairline frame with corner marks and small meta labels around the stage.
 export function Chrome({ dict, locale }: { dict: Dict; locale: Locale }) {
-  const base = `/${locale}/`;
-  const mark = "absolute text-[13px] leading-none text-[var(--color-dim)] opacity-60";
   return (
-    <div className="pointer-events-none fixed inset-0 z-40 [--m:clamp(12px,2.4vh,30px)]">
-      <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(var(--color-night)_58%,transparent)] sm:hidden" />
-      <div className="absolute inset-[var(--m)] border border-[var(--color-line)]" />
-      <span className={`${mark} left-[var(--m)] top-[var(--m)] -translate-x-1/2 -translate-y-1/2`}>+</span>
-      <span className={`${mark} right-[var(--m)] top-[var(--m)] translate-x-1/2 -translate-y-1/2`}>+</span>
-      <span className={`${mark} bottom-[var(--m)] left-[var(--m)] -translate-x-1/2 translate-y-1/2`}>+</span>
-      <span className={`${mark} bottom-[var(--m)] right-[var(--m)] translate-x-1/2 translate-y-1/2`}>+</span>
-
-      <div className="absolute left-[calc(var(--m)+18px)] top-[calc(var(--m)+14px)] flex flex-col gap-2">
-        <a href={base} className="pointer-events-auto w-fit bg-[var(--color-yellow)] px-2 py-1 font-mono text-xs font-black tracking-wider text-[var(--color-ink)] shadow-[3px_3px_0_var(--color-accent)]">
-          SHIVAM/RAJPUT
+    <header className="controls">
+      <nav>
+        <a href="#cv">{dict.nav.cv}</a>
+        <a href="#work">{dict.nav.work}</a>
+        <a href="#contact">{dict.nav.contact}</a>
+      </nav>
+      <a href="https://github.com/shivamgif" aria-label="GitHub" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden fill="currentColor">
+            <path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.05.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.07-.67.07-.67 1.11.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.91.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.95-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92.71.77 1.14 1.75 1.14 2.95 0 4.23-2.58 5.16-5.04 5.43.4.35.75 1.02.75 2.06v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z" />
+          </svg>
         </a>
-        <nav className="meta flex gap-4">
-          {(["work", "cv", "contact"] as const).map((k) => (
-            <a key={k} href={`${base}#${k}`} className="pointer-events-auto transition-colors hover:text-[var(--color-yellow)]">
-              {dict.nav[k]}
-            </a>
-          ))}
-        </nav>
-      </div>
-
-      <div className="pointer-events-auto absolute right-[calc(var(--m)+14px)] top-[calc(var(--m)+10px)]">
         <LangToggle current={locale} />
-      </div>
-
-      <div className="meta absolute bottom-[calc(var(--m)+14px)] left-[calc(var(--m)+18px)] hidden sm:block">
-        Aachen · DE
-      </div>
-      <div className="meta absolute right-[calc(var(--m)+6px)] top-1/2 hidden -translate-y-1/2 [writing-mode:vertical-rl] sm:block">
-        RL · BCI · Full-stack
-      </div>
-    </div>
+    </header>
   );
 }

@@ -26,8 +26,8 @@ export const projects: Project[] = [
       it: "Tesi M.Sc. al LfB, RWTH Aachen. Transformer multimodale che fonde stream event-camera e video RGB per il pose tracking end-to-end di roditori. Voto 1,7.",
     },
     stack: ["PyTorch", "Transformers", "Event Cameras", "Computer Vision"],
-    live: "https://lfb.rwth-aachen.de",
-    preview: { type: "iframe", url: "https://lfb.rwth-aachen.de" },
+    live: "https://www.lfb.rwth-aachen.de",
+    preview: { type: "image", src: "/previews/msc-thesis.svg" },
     year: 2026,
   },
   {
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Stripe"],
     repo: "https://github.com/shivamgif/hanumantmarble",
     live: "https://hanumantmarble.com",
-    preview: { type: "iframe", url: "https://hanumantmarble.com" },
+    preview: { type: "image", src: "/previews/hanumantmarble.webp" },
     year: 2026,
   },
   {

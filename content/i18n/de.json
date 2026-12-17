@@ -11,12 +11,14 @@
   "hero": {
     "name": "Shivam Singh Rajput",
     "role": "M.Sc. Informatik — RWTH Aachen",
-    "tagline": "Forschung × Engineering. RL, BCI, Full-Stack. Beweg den Cursor — ich folge.",
-    "scroll": "Scrollen"
+    "tagline": "Forschung · Code · Spiel",
+    "scroll": "Scrollen",
+    "stickers": "Such dir einen Sticker aus",
+    "location": "In Aachen"
   },
   "about": {
-    "heading": "Über mich",
-    "body": "Informatiker an der Schnittstelle von ML-Forschung und Produktentwicklung. Masterarbeit (1,7) zu Event–RGB-Transformer-Modellen für End-to-End-Verfolgung von Nagern am LfB der RWTH Aachen abgeschlossen. Zuvor: Reinforcement-Learning- und Bayes'sche-Optimierungs-Pipelines zur Prozesssteuerung am ITA der RWTH, Full-Stack-Webtools für die Lehre sowie Brain-Computer-Interface-Software bei NeuroTX Aachen e.V."
+    "heading": "Über Shivam",
+    "body": "Ich bin Shivam, Informatiker in Aachen. Ich entwickle Software für die Lehre, trainiere Modelle zur Bewegungsverfolgung und arbeite an Gehirn-Computer-Schnittstellen. Mich reizt der Weg von einer Forschungsfrage bis zur fertigen Anwendung."
   },
   "work": {
     "heading": "Ausgewählte Arbeiten",

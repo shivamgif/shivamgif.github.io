@@ -11,12 +11,14 @@
   "hero": {
     "name": "Shivam Singh Rajput",
     "role": "M.Sc. Informatica — RWTH Aachen",
-    "tagline": "Ricerca × ingegneria. RL, BCI, full-stack. Muovi il cursore — ti seguo.",
-    "scroll": "Scorri"
+    "tagline": "Ricerca · Codice · Gioco",
+    "scroll": "Scorri",
+    "stickers": "Scegli un adesivo",
+    "location": "Ad Aquisgrana"
   },
   "about": {
-    "heading": "Chi sono",
-    "body": "Informatico all'incrocio fra ricerca ML e ingegneria di prodotto. Ho completato la mia tesi M.Sc. (1,7) su modelli Transformer Event–RGB per il tracking end-to-end di roditori presso il LfB, RWTH Aachen. In precedenza: pipeline di reinforcement learning e ottimizzazione bayesiana per il controllo di processi tessili all'ITA della RWTH, strumenti web full-stack usati in aula e software brain–computer interface presso NeuroTX Aachen e.V."
+    "heading": "Chi è Shivam",
+    "body": "Sono Shivam, informatico ad Aquisgrana. Sviluppo strumenti per la didattica, addestro modelli per tracciare il movimento e lavoro sulle interfacce cervello-computer. Mi piace trasformare una domanda di ricerca in un software utile."
   },
   "work": {
     "heading": "Lavori scelti",
@@ -27,7 +29,7 @@
     "close": "Chiudi"
   },
   "cv": {
-    "heading": "CV",
+    "heading": "Curriculum",
     "downloadCv": "Scarica PDF"
   },
   "contact": {

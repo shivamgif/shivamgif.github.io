@@ -11,12 +11,14 @@
   "hero": {
     "name": "Shivam Singh Rajput",
     "role": "MSc Informatics — RWTH Aachen",
-    "tagline": "Research × engineering. RL, BCI, full-stack. Move your cursor — I follow.",
-    "scroll": "Scroll"
+    "tagline": "Research · Code · Play",
+    "scroll": "Scroll",
+    "stickers": "Pick a sticker",
+    "location": "Based in Aachen"
   },
   "about": {
-    "heading": "About",
-    "body": "Computer scientist at the intersection of machine-learning research and product engineering. Completed my M.Sc. thesis (1.7) on Event–RGB transformer models for end-to-end rodent tracking at LfB, RWTH Aachen. Previously: reinforcement-learning + Bayesian-optimization pipelines for textile process control at RWTH ITA, full-stack web tools used in classrooms, and brain–computer interface software with NeuroTX Aachen e.V."
+    "heading": "About Shivam",
+    "body": "I’m Shivam, a computer scientist in Aachen. I build tools for classrooms, train models to track movement and work with brain–computer interfaces. I like following a research question all the way to software people can use."
   },
   "work": {
     "heading": "Selected Work",
@@ -27,7 +29,7 @@
     "close": "Close"
   },
   "cv": {
-    "heading": "CV",
+    "heading": "Résumé",
     "downloadCv": "Download PDF"
   },
   "contact": {
