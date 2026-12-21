@@ -27,7 +27,7 @@ function section(rows: number[][], y: number) {
 }
 
 function smile(x: number) {
-  return -.86 + .025 * x + .56 * x * x;
+  return -.85 + .02 * x + .46 * x * x;
 }
 
 function face(angle: number, y: number) {
@@ -44,7 +44,7 @@ function face(angle: number, y: number) {
   const wing = spot(.155, -.358, .095, .082);
   const nostril = spot(.113, -.408, .049, .031);
   const lip = y - smile(x);
-  const edge = Math.hypot(x / .455, lip / (lip > 0 ? .085 : .15));
+  const edge = Math.hypot(x / .43, lip / (lip > 0 ? .078 : .112));
   const mouth = 1 - smoothstep(edge, .75, 1.12);
   const beard = smoothstep(-y, .38 + .32 * (1 - u), .92 + .22 * (1 - u))
     * (.68 + .21 * sin(110 * angle + 4 * sin(y * 50)) * cos(137 * y));
@@ -54,8 +54,8 @@ function face(angle: number, y: number) {
   z += .126 * cheek - .103 * socket + .063 * spot(.42, .45, .35, .19)
     + .203 * spot(0, -.112, .115, .377) + .317 * nose + .143 * wing - .053 * nostril
     + .087 * spot(0, -.81, .5, .32) + .09 * chin
-    + .081 * exp(-(((edge - 1.035) * 4) ** 2)) - .12 * mouth
-    - .035 * spot(.462, smile(x), .045, .072);
+    + .045 * exp(-(((edge - 1.08) * 3.4) ** 2)) - .10 * mouth
+    - .023 * spot(.43, smile(x), .045, .06);
   const eyeX = (u-.415)*cos(.22) - (z-.697)*sin(.22);
   const eyeZ = (u-.415)*sin(.22) + (z-.697)*cos(.22);
   const lid = Math.hypot(eyeX/.218,(y-.131)/.19,eyeZ/.175);
@@ -63,7 +63,7 @@ function face(angle: number, y: number) {
     .lerp(new Color(0xd55a45), .55 * cheek + .46 * nose + .38 * wing)
     .lerp(new Color(0x804436), .49 * socket + .95 * nostril + .19 * spot(0, -.47, .19, .06))
     .lerp(new Color(0x352625), clamp(beard + .83 * mustache - .32*chin, 0, .92))
-    .lerp(new Color(0xbe6650), .9 * (1 - smoothstep(edge, 1.05, 1.56)))
+    .lerp(new Color(0xbe6650), .72 * (1 - smoothstep(edge, 1.05, 1.56)))
     .lerp(new Color(0x4c2425), mouth)
     .lerp(new Color(0x382628), .88 * smoothstep(y,.115,.222) * (1-smoothstep(lid,1,1.14)));
   return { x, y, z, color };
@@ -132,12 +132,6 @@ export function sculpt() {
     return mesh;
   }
   const sphere = new SphereGeometry(1, 40, 28);
-  // A rounded block: flatter than a sphere, so neighbouring teeth meet in a row.
-  const block = surface(32, 24, (u, v) => {
-    const a = (u - .5) * 2 * PI, b = (v - .5) * PI;
-    const soft = (n: number) => Math.sign(n) * Math.pow(abs(n), .45);
-    return { x: soft(cos(b)) * soft(sin(a)), y: soft(sin(b)), z: soft(cos(b)) * soft(cos(a)) };
-  });
   function oval(parent: Group, material: MeshStandardMaterial, pos: XYZ, scale: XYZ) {
     const m = add(parent, sphere, material);
     m.position.set(...pos);
@@ -191,16 +185,20 @@ export function sculpt() {
     eyebrows.push(brow);
   }
 
-  // One even upper row, largest in the middle, tucked under the top lip.
-  const enamel = new MeshStandardMaterial({ color: 0xffffff, roughness: .38, emissive: 0x3d3a36 });
-  for (const side of [-1, 1]) {
-    for (const [at, w, h] of [[.053,.053,.083],[.15,.046,.076],[.237,.043,.073],[.316,.038,.062]]) {
-      const x = at * side, tooth = add(head, block, enamel);
-      tooth.position.set(x, smile(x) + .12 - h, .922 - .8 * x * x);
-      tooth.scale.set(w, h, .035);
-      tooth.rotation.set(0, x * 1.25, x * .95);
-    }
-  }
+  // A continuous arch keeps the teeth together. Roll its lower edge back
+  // into the mouth and tuck the ends and top behind the lips.
+  const enamel = new MeshStandardMaterial({ color: 0xfff6e6, roughness: .55, emissive: 0x44403a });
+  add(head, surface(128, 16, (u, v) => {
+    const t = 2 * u - 1;
+    const x = .4 * t;
+    const groove = cos(4 * PI * t) ** 12;
+    const bottom = -.032 + .022 * t * t + .006 * groove;
+    return {
+      x,
+      y: smile(x) + lerp(bottom, .105, v),
+      z: .945 - .72 * x * x - .035 * t ** 8 - .006 * groove - .042 * (1 - v) ** 10,
+    };
+  }), enamel);
 
   // Swept quiff, overlapping hand-rolled curls and short tapered sides.
   oval(hair, black, [0,1.056,-.17],[1.063,.66,.99]);
